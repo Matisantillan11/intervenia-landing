@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+
+/*
+ * Intervenia landing palette (see DESIGN.md). One brand indigo (#353084,
+ * from the product) over a cool, faintly indigo-tinted neutral ladder. Light
+ * only. Components use the semantic tokens at the bottom, never primitives.
+ */
+@theme {
+  /* The app's login heartbeat (same timing and curve); pair with stroke-dasharray: 1600. */
+  --animate-heartbeat: heartbeat 5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+
+  --color-gray-50: #f8f8fb;
+  --color-gray-100: #f1f1f6;
+  --color-gray-200: #e4e4ec;
+  --color-gray-300: #cfcfdc;
+  --color-gray-400: #a3a2b8;
+  --color-gray-500: #75748c;
+  --color-gray-600: #5a5972;
+  --color-gray-700: #44435a;
+  --color-gray-800: #2a2940;
+  --color-gray-900: #17162b;
+  --color-gray-950: #0d0c1f;
+
+  --color-indigo-50: #f3f3fa;
+  --color-indigo-100: #e6e6f1;
+  --color-indigo-200: #cbc9e6;
+  --color-indigo-300: #a5a2d4;
+  --color-indigo-400: #7171ad;
+  --color-indigo-500: #4b46a3;
+  --color-indigo-600: #353084;
+  --color-indigo-700: #2d2779;
+  --color-indigo-800: #221d5e;
+  --color-indigo-900: #1a1650;
+  --color-indigo-950: #0f0c33;
+
+  --color-success-50: #ecfdf3;
+  --color-success-700: #027a48;
+  --color-destructive: #b42318;
+
+  /* Semantic tokens (what components are styled against) */
+  --color-background: #fcfcfd;
+  --color-surface: #ffffff;
+  --color-subtle: var(--color-gray-50);
+  --color-foreground: var(--color-gray-900);
+  /* 6.6:1 on background: fine for body copy, not just captions. */
+  --color-muted-foreground: var(--color-gray-600);
+  --color-border: var(--color-gray-200);
+  --color-input: var(--color-gray-300);
+  --color-primary: var(--color-indigo-600);
+  --color-primary-hover: var(--color-indigo-700);
+  --color-primary-foreground: #ffffff;
+  --color-accent: var(--color-indigo-50);
+  --color-accent-foreground: var(--color-indigo-600);
+  --color-ring: var(--color-indigo-600);
+  /* The one dark band (closing call to action). */
+  --color-inverse: var(--color-indigo-950);
+  --color-inverse-foreground: var(--color-gray-50);
+  --color-inverse-muted: var(--color-indigo-200);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --shadow-card:
+    0 1px 2px rgb(23 22 43 / 0.04), 0 8px 24px -12px rgb(37 31 107 / 0.12);
+  --shadow-float:
+    0 2px 4px rgb(23 22 43 / 0.04), 0 32px 64px -24px rgb(37 31 107 / 0.28);
+}
+
+:root {
+  color-scheme: light;
+  background: var(--color-background);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchored sections clear the fixed header. */
+  scroll-padding-top: 5rem;
+}
+
+/* No one-word last lines in copy; headings stay balanced. */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-indigo-200);
+  color: var(--color-gray-900);
+}
+
+/*
+ * The hero waits hidden for GSAP's intro (html.js is set inline before paint).
+ * If the bundle never runs, the fallback animation reveals it after 2.5s.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-intro] {
+    visibility: hidden;
+    animation: intro-fallback 0s 2.5s forwards;
+  }
+}
+
+/* Draws the line in, then wipes it out (same keyframes as the app's login-heartbeat). */
+@keyframes heartbeat {
+  0% {
+    stroke-dashoffset: 1600;
+  }
+  55% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1600;
+  }
+}
+
+/* "Pausar animación" (WCAG 2.2.2) stops every CSS loop; GSAP loops listen to the same attribute. */
+[data-motion-paused] .animate-heartbeat {
+  animation-play-state: paused;
+}
+
+@keyframes intro-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

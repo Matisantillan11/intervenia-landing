@@ -1,0 +1,11 @@
+{
+  "name": "Intervenia",
+  "short_name": "Intervenia",
+  "description": "Registro de intervenciones anestésicas.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fcfcfd",
+  "theme_color": "#353084",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,20 @@
+# The landing on the VPS, next to the Intervenia stack (see DEPLOY.md).
+services:
+  landing:
+    build:
+      context: .
+      args:
+        VITE_SITE_URL: ${VITE_SITE_URL:?set VITE_SITE_URL in .env}
+        VITE_APP_URL: ${VITE_APP_URL:-}
+        VITE_CONTACT_FORM_URL: ${VITE_CONTACT_FORM_URL:-}
+        VITE_CONTACT_EMAIL: ${VITE_CONTACT_EMAIL:-}
+    # Loopback only: Docker's published ports bypass ufw, and the host's Caddy is the public face.
+    ports:
+      - "127.0.0.1:3100:3100"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /config
+      - /data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

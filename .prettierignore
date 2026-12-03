@@ -1,0 +1,4 @@
+dist
+dist-server
+pnpm-lock.yaml
+node_modules
